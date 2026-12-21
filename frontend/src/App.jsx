@@ -12,6 +12,7 @@ import HelpPage from './components/HelpPage';
 import PaywallModal from './components/PaywallModal';
 import SubscriptionBadge from './components/SubscriptionBadge';
 import GoogleDeleteModal from './components/GoogleDeleteModal';
+import LandingPage from './components/LandingPage';
 
 const BlueShield = ({ size = 24, className = "" }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} style={{ display: 'inline-block', verticalAlign: 'middle' }}>
@@ -113,8 +114,16 @@ export default function App() {
   const [planExpiresAt, setPlanExpiresAt] = useState(null);
   const [showPaywall, setShowPaywall] = useState(false);
 
-  // New UX States
-  const [showSplash, setShowSplash] = useState(true);
+  // New UX States (skip splash on logged-out web so SEO landing loads instantly)
+  const [showSplash, setShowSplash] = useState(
+    Capacitor.isNativePlatform() || Boolean(localStorage.getItem('kinledger_jwt_token'))
+  );
+  const [showWebAuth, setShowWebAuth] = useState(() => {
+    if (Capacitor.isNativePlatform()) return null;
+    const params = new URLSearchParams(window.location.search);
+    const authParam = params.get('auth');
+    return authParam === 'login' || authParam === 'signup' ? authParam : null;
+  });
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [onboardingSlide, setOnboardingSlide] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -182,6 +191,7 @@ export default function App() {
 
   // Handle splash and onboarding timers
   useEffect(() => {
+    if (!showSplash) return;
     const splashTimer = setTimeout(() => {
       setShowSplash(false);
       const onboardingCompleted = localStorage.getItem('kinledger_onboarding_completed');
@@ -190,7 +200,7 @@ export default function App() {
       }
     }, 2500); // 2.5 seconds
     return () => clearTimeout(splashTimer);
-  }, []);
+  }, [showSplash]);
 
   // Auto-scroll onboarding slides
   useEffect(() => {
@@ -1808,7 +1818,28 @@ Web App: ${webLink}`;
   }
 
   if (!token) {
-    return <AuthScreen onAuthSuccess={(t, email) => { setToken(t); setUserEmail(email); }} showStatus={showStatus} onShowPolicy={setShowPolicy} />;
+    if (!Capacitor.isNativePlatform() && !showWebAuth) {
+      return (
+        <LandingPage
+          onOpenAuth={(mode) => setShowWebAuth(mode || 'login')}
+          onShowPolicy={setShowPolicy}
+          onShowHelp={() => setShowHelp(true)}
+        />
+      );
+    }
+    return (
+      <AuthScreen
+        initialMode={showWebAuth || 'login'}
+        onBackToHome={!Capacitor.isNativePlatform() ? () => setShowWebAuth(null) : undefined}
+        onAuthSuccess={(t, email) => {
+          setToken(t);
+          setUserEmail(email);
+          setShowWebAuth(null);
+        }}
+        showStatus={showStatus}
+        onShowPolicy={setShowPolicy}
+      />
+    );
   }
 
   if (loading) {

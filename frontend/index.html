@@ -3,11 +3,86 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="google-site-verification" content="AgeXJeYD8PRAx7139qp2YCF4uvwd7FA1fjNFpUI54Lc" />
-  <title>KinLedger - Family Emergency Cards</title>
+
+  <!-- Primary SEO Meta Tags -->
+  <title>KinLedger — Family Emergency Medical Cards &amp; Health Organizer</title>
+  <meta name="title" content="KinLedger — Family Emergency Medical Cards & Health Organizer" />
+  <meta name="description" content="Be ready before an emergency strikes. Keep your family's allergies, blood group, active medications, and medical history at your fingertips—sharable with doctors and your kin in one tap." />
+  <meta name="keywords" content="KinLedger, emergency medical card, family health records India, senior care app, medication tracker for parents, emergency health ID, caregiver sync" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kinledger-blush.vercel.app/" />
+  <meta name="theme-color" content="#0f6c5f" />
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kinledger-blush.vercel.app/" />
+  <meta property="og:site_name" content="KinLedger" />
+  <meta property="og:title" content="KinLedger — Be Ready Before an Emergency Strikes" />
+  <meta property="og:description" content="Your family's emergency medical information — allergies, active medicines & health history — at your fingertips, sharable with doctors and your kin." />
+  <meta property="og:image" content="https://kinledger-blush.vercel.app/logo.svg" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://kinledger-blush.vercel.app/" />
+  <meta name="twitter:title" content="KinLedger — Be Ready Before an Emergency Strikes" />
+  <meta name="twitter:description" content="Your family's emergency medical information at your fingertips, sharable with doctors and your kin in one tap." />
+  <meta name="twitter:image" content="https://kinledger-blush.vercel.app/logo.svg" />
+
+  <!-- Structured Data (SoftwareApplication + FAQPage) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "KinLedger",
+          "applicationCategory": "HealthApplication",
+          "operatingSystem": "Android, Web",
+          "url": "https://kinledger-blush.vercel.app/",
+          "downloadUrl": "https://play.google.com/store/apps/details?id=com.kinledger.app",
+          "description": "Family emergency medical card and health organizer for parents, seniors, and caregivers. Store allergies, blood group, active medications, and share PDFs in one tap.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is KinLedger and who is it built for?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "KinLedger is a family emergency medical card and health organizer built for families caring for aging parents and loved ones. It keeps critical allergies, blood group, active medications, conditions, insurance details, and emergency contacts ready in one tap."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does KinLedger help during a hospital emergency?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Instead of digging through bulky paper folders or trying to recall medicine names under stress, you open KinLedger and show or share a clean, structured Emergency Medical Card PDF directly with the ER doctor in seconds."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I use KinLedger for free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. You can start free with up to 2 family profiles, Emergency Medical Cards, and PDF export. The Family Plan (₹399/year) unlocks unlimited profiles and family caregiver sharing."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+
   <!-- Google Fonts Outfit & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +95,13 @@
 
 <body>
   <div id="root"></div>
+  <noscript>
+    <main style="max-width:720px;margin:40px auto;padding:20px;font-family:sans-serif;line-height:1.6;">
+      <h1>KinLedger — Be Ready Before an Emergency Strikes</h1>
+      <p>Your family's emergency medical information — allergies, blood group, active medications, and emergency contacts — at your fingertips, sharable with doctors and your kin in one tap.</p>
+      <p><a href="https://play.google.com/store/apps/details?id=com.kinledger.app">Download KinLedger on Google Play</a></p>
+    </main>
+  </noscript>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

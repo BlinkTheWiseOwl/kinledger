@@ -15,8 +15,8 @@ const BlueShield = ({ size = 24, className = "" }) => (
   </svg>
 );
 
-export default function AuthScreen({ onAuthSuccess, showStatus, onShowPolicy }) {
-  const [mode, setMode] = useState('login'); // 'login' | 'signup' | 'forgot' | 'reset' | 'verify'
+export default function AuthScreen({ onAuthSuccess, showStatus, onShowPolicy, initialMode = 'login', onBackToHome }) {
+  const [mode, setMode] = useState(initialMode); // 'login' | 'signup' | 'forgot' | 'reset' | 'verify'
   const [resetEmail, setResetEmail] = useState('');
   const [resetCode, setResetCode] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
@@ -393,6 +393,27 @@ export default function AuthScreen({ onAuthSuccess, showStatus, onShowPolicy }) 
   return (
     <div className="auth-container animated">
       <div className="auth-card">
+        {onBackToHome && (
+          <button
+            type="button"
+            onClick={onBackToHome}
+            style={{
+              background: 'none',
+              border: 'none',
+              color: 'var(--primary)',
+              fontSize: '0.88rem',
+              fontWeight: 600,
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '4px',
+              marginBottom: '0.75rem',
+              padding: 0
+            }}
+          >
+            ← Back to KinLedger Website
+          </button>
+        )}
         <div className="auth-header">
           <div className="auth-logo">
             <BlueShield size={32} />
